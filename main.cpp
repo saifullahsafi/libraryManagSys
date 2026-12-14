@@ -9,6 +9,13 @@ struct Book {
     string author;
 };
 
+struct Book {
+    int id;
+    string title;
+    string author;
+    bool available = true;
+};
+
 vector<Book> books;
 
 void addBook() {
@@ -84,6 +91,27 @@ void searchBookByTitle() {
     cout << "Book not found!\n";
 }
 
+void issueBook() {
+    int id;
+
+    cout << "Enter Book ID to issue: ";
+    cin >> id;
+
+    for (Book& book : books) {
+        if (book.id == id) {
+            if (book.available) {
+                book.available = false;
+                cout << "Book issued successfully!\n";
+            } else {
+                cout << "Book is already issued!\n";
+            }
+            return;
+        }
+    }
+
+    cout << "Book not found!\n";
+}
+
 int main() {
     int choice;
 
@@ -106,13 +134,13 @@ int main() {
                 displayBooks();
                 break;
 
-case 3:
-    searchBook();
-    break;
+	case 3:
+ 	   searchBook();
+  	  break;
 
-case 4:
-    searchBookByTitle();
-    break;
+	case 4:
+   	 searchBookByTitle();
+  	  break;
 
             case 0:
                 cout << "Exiting program...\n";
