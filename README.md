@@ -25,6 +25,10 @@ g++ -std=c++17 main.cpp -o library-manager
 
 ./library-manager
 
+## Search Feature
+
+Users can search books using their book ID or title.
+
 ## Issue and Return Feature
 
 Users can issue books and return previously issued books.
