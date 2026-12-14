@@ -48,6 +48,7 @@ void displayBooks() {
         cout << "ID: " << book.id << endl;
         cout << "Title: " << book.title << endl;
         cout << "Author: " << book.author << endl;
+        cout << "Status: " << (book.available ? "Available" : "Issued") << endl;
         cout << "-------------------\n";
     }
 }
@@ -104,6 +105,27 @@ void issueBook() {
                 cout << "Book issued successfully!\n";
             } else {
                 cout << "Book is already issued!\n";
+            }
+            return;
+        }
+    }
+
+    cout << "Book not found!\n";
+}
+
+void returnBook() {
+    int id;
+
+    cout << "Enter Book ID to return: ";
+    cin >> id;
+
+    for (Book& book : books) {
+        if (book.id == id) {
+            if (!book.available) {
+                book.available = true;
+                cout << "Book returned successfully!\n";
+            } else {
+                cout << "Book is already available!\n";
             }
             return;
         }
