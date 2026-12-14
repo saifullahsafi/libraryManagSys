@@ -141,11 +141,19 @@ int main() {
         cout << "\n===== Library Manager =====\n";
         cout << "1. Add Book\n";
         cout << "2. Display Books\n";
-	cout << "3. Search Book\n";
-	cout << "4. Search by Title\n";
+        cout << "3. Search Book\n";
+        cout << "4. Search by Title\n";
+        cout << "5. Issue Book\n";
+        cout << "6. Return Book\n";
         cout << "0. Exit\n";
         cout << "Enter choice: ";
-        cin >> choice;
+
+        if (!(cin >> choice)) {
+            cout << "Invalid input! Please enter a number.\n";
+            cin.clear();
+            cin.ignore(10000, '\n');
+            continue;
+        }
 
         switch (choice) {
             case 1:
@@ -156,13 +164,21 @@ int main() {
                 displayBooks();
                 break;
 
-	case 3:
- 	   searchBook();
-  	  break;
+            case 3:
+                searchBook();
+                break;
 
-	case 4:
-   	 searchBookByTitle();
-  	  break;
+            case 4:
+                searchBookByTitle();
+                break;
+
+            case 5:
+                issueBook();
+                break;
+
+            case 6:
+                returnBook();
+                break;
 
             case 0:
                 cout << "Exiting program...\n";
