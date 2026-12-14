@@ -45,6 +45,45 @@ void displayBooks() {
     }
 }
 
+void searchBook() {
+    int searchId;
+
+    cout << "Enter Book ID to search: ";
+    cin >> searchId;
+
+    for (const Book& book : books) {
+        if (book.id == searchId) {
+            cout << "\nBook Found!\n";
+            cout << "ID: " << book.id << endl;
+            cout << "Title: " << book.title << endl;
+            cout << "Author: " << book.author << endl;
+            return;
+        }
+    }
+
+    cout << "Book not found!\n";
+}
+
+void searchBookByTitle() {
+    string searchTitle;
+
+    cin.ignore();
+    cout << "Enter Book Title: ";
+    getline(cin, searchTitle);
+
+    for (const Book& book : books) {
+        if (book.title == searchTitle) {
+            cout << "\nBook Found!\n";
+            cout << "ID: " << book.id << endl;
+            cout << "Title: " << book.title << endl;
+            cout << "Author: " << book.author << endl;
+            return;
+        }
+    }
+
+    cout << "Book not found!\n";
+}
+
 int main() {
     int choice;
 
@@ -52,6 +91,8 @@ int main() {
         cout << "\n===== Library Manager =====\n";
         cout << "1. Add Book\n";
         cout << "2. Display Books\n";
+	cout << "3. Search Book\n";
+	cout << "4. Search by Title\n";
         cout << "0. Exit\n";
         cout << "Enter choice: ";
         cin >> choice;
@@ -64,6 +105,14 @@ int main() {
             case 2:
                 displayBooks();
                 break;
+
+case 3:
+    searchBook();
+    break;
+
+case 4:
+    searchBookByTitle();
+    break;
 
             case 0:
                 cout << "Exiting program...\n";
